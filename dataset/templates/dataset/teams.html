@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load icons flags %}
+{% block title %}Teams{% endblock %}
+{% block content %}
+    <div class="section-head">{% icon "shield" size=20 %}<h2>Teams</h2></div>
+
+    <div class="btn-grid grid-4">
+        {% for team in teams %}
+        <a class="menu-btn c-gold" href="{% url 'dataset:team_detail' team %}">{% flag team size=18 %}{{ team }}</a>
+        {% endfor %}
+    </div>
+
+    <a class="back-btn" href="{% url 'dataset:overview' %}">{% icon "arrow_left" size=14 %}Back to Archives</a>
+{% endblock %}

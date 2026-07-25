@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load icons flags %}
+{% block title %}World Cup Archives{% endblock %}
+{% block content %}
+    <section class="hero hero-noimg">
+        <div class="hero-inner">
+            <div class="eyebrow">{% icon "landmark" size=13 %} World Cup Archives</div>
+            <h1 class="hero-title">Match-by-Match Records</h1>
+            <p class="hero-sub">Drill into every match, team, venue and edition from 1975 to 2023.</p>
+        </div>
+        <div class="scoreboard">
+            <a class="scoreboard-cell" href="{% url 'dataset:matches' %}">
+                <div class="scoreboard-label">Matches</div>
+                <div class="scoreboard-value">{{ matches }}</div>
+            </a>
+            <a class="scoreboard-cell" href="{% url 'dataset:teams' %}">
+                <div class="scoreboard-label">Teams</div>
+                <div class="scoreboard-value gold">{{ teams }}</div>
+            </a>
+            <a class="scoreboard-cell" href="{% url 'dataset:venues' %}">
+                <div class="scoreboard-label">Venues</div>
+                <div class="scoreboard-value teal">{{ venues }}</div>
+            </a>
+            <a class="scoreboard-cell" href="{% url 'dataset:editions' %}">
+                <div class="scoreboard-label">Editions</div>
+                <div class="scoreboard-value ball">{{ editions }}</div>
+            </a>
+        </div>
+    </section>
+
+    <!-- ============ CHAMPIONS GALLERY ============ -->
+    <div class="section-head">{% icon "trophy" size=20 %}<h2>Champions Gallery</h2></div>
+    <div class="champions-grid">
+        {% for c in champions %}
+        <a class="champion-card" href="{% url 'dataset:champion_run' c.year_label %}">
+            <div class="champion-year">WC {{ c.year }}</div>
+            <div class="champion-flag-wrap">{% flag c.champion size=48 %}</div>
+            <div class="champion-team">{{ c.champion }}</div>
+            <div class="champion-detail">beat {{ c.runner_up }}<br>by {{ c.by }}</div>
+            <div class="champion-venue">{% icon "map_pin" size=11 %} {{ c.venue }}</div>
+        </a>
+        {% endfor %}
+    </div>
+
+    <!-- ============ WORLD CUP MOMENTS ============ -->
+    <div class="section-head">{% icon "flame" size=20 %}<h2>World Cup Moments</h2></div>
+    <p class="hero-sub" style="margin-bottom:16px;">The finals, records and upsets that defined 50 years of the tournament.</p>
+    <a class="menu-btn c-ball" href="{% url 'dataset:moments_index' %}" style="margin-bottom:28px;">
+        {% icon "flame" size=18 %}View All World Cup Moments
+    </a>
+
+    <!-- ============ CATEGORY CARDS ============ -->
+    <div class="section-head">{% icon "layout_grid" size=20 %}<h2>Explore the Archives</h2></div>
+    <div class="btn-grid grid-2">
+        <a class="explore-card" href="{% url 'dataset:matches' %}">
+            {% icon "swords" size=22 %}
+            <div>
+                <div class="explore-title">Matches</div>
+                <div class="explore-desc">Search and filter all {{ matches }} World Cup matches by team.</div>
+            </div>
+        </a>
+        <a class="explore-card c-gold" href="{% url 'dataset:teams' %}">
+            {% icon "shield" size=22 %}
+            <div>
+                <div class="explore-title">Teams</div>
+                <div class="explore-desc">Full match history for each of the {{ teams }} teams that have played.</div>
+            </div>
+        </a>
+        <a class="explore-card c-teal" href="{% url 'dataset:venues' %}">
+            {% icon "map_pin" size=22 %}
+            <div>
+                <div class="explore-title">Venues</div>
+                <div class="explore-desc">Browse all {{ venues }} grounds that have hosted a World Cup match.</div>
+            </div>
+        </a>
+        <a class="explore-card c-ball" href="{% url 'dataset:editions' %}">
+            {% icon "trophy" size=22 %}
+            <div>
+                <div class="explore-title">Editions</div>
+                <div class="explore-desc">Every match from each of the {{ editions }} tournaments, 1975&ndash;2023.</div>
+            </div>
+        </a>
+    </div>
+{% endblock %}

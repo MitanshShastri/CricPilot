@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}All Time World Cup Records{% endblock %}
+{% block content %}
+    <div class="section-head">{% icon "trophy" size=20 %}<h2>All Time World Cup Records</h2></div>
+
+    <div class="btn-grid grid-3">
+        {% for slug, title, ic in items %}
+        <a class="menu-btn c-gold" href="{% url 'playerstats:alltime_detail' slug %}">{% icon ic size=16 %}{{ title }}</a>
+        {% endfor %}
+    </div>
+
+    <a class="back-btn" href="{% url 'playerstats:index' %}">{% icon "arrow_left" size=14 %}Back</a>
+{% endblock %}

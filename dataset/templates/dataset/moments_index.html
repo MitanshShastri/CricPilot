@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load icons static %}
+{% block title %}World Cup Moments{% endblock %}
+{% block content %}
+    <section class="hero hero-noimg">
+        <div class="hero-inner">
+            <div class="eyebrow">{% icon "flame" size=13 %} World Cup Moments</div>
+            <h1 class="hero-title">Iconic Moments</h1>
+            <p class="hero-sub">The finals, records and upsets that defined 50 years of the Cricket World Cup.</p>
+        </div>
+    </section>
+
+    <div class="moments-grid">
+        {% for m in moments %}
+        <a class="moment-card" href="{% url 'dataset:moment_detail' m.slug %}">
+            <div class="moment-card-image" {% if m.has_photo %}style="background-image:url('{% static 'moments/' %}{{ m.image }}'); background-size:{{ m.fit }}; background-position:{{ m.focus }};"{% endif %}>
+                {% if not m.has_photo %}{% icon "flame" size=30 %}{% endif %}
+                <div class="moment-card-year">{{ m.year }}</div>
+            </div>
+            <div class="moment-card-body">
+                <div class="moment-card-title">{{ m.title }}</div>
+                <div class="moment-card-teams">{{ m.teams }}</div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+
+    <a class="back-btn" href="{% url 'dataset:overview' %}">{% icon "arrow_left" size=14 %}Back to Archives</a>
+{% endblock %}

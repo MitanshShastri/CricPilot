@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}All Matches{% endblock %}
+{% block content %}
+    <div class="section-head">{% icon "swords" size=20 %}<h2>All Matches</h2></div>
+
+    <form method="get" class="search-row">
+        {% icon "search" size=16 %}
+        <input type="text" name="q" placeholder="Search team" value="{{ search }}">
+    </form>
+
+    {% include "partials/table.html" %}
+
+    <a class="back-btn" href="{% url 'dataset:overview' %}">{% icon "arrow_left" size=14 %}Back</a>
+{% endblock %}

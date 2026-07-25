@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load icons flags %}
+{% block title %}Qualification Predictions{% endblock %}
+{% block content %}
+    <section class="hero hero-noimg">
+        <div class="hero-inner">
+            <div class="eyebrow">{% icon "brain" size=13 %} 2027 World Cup Prediction</div>
+            <h1 class="hero-title">Qualification Model</h1>
+            <p class="hero-sub">Team win-rate KPIs computed from every World Cup edition (1975&ndash;2023) &mdash; the foundation for the 2027 qualification &amp; tournament-winner model.</p>
+        </div>
+        <div class="scoreboard">
+            <div class="scoreboard-cell">
+                <div class="scoreboard-label">Teams Evaluated</div>
+                <div class="scoreboard-value">{{ teams_evaluated }}</div>
+            </div>
+            <div class="scoreboard-cell">
+                <div class="scoreboard-label">Top Ranked</div>
+                <div class="scoreboard-value gold" style="font-size:20px;">{% flag top_team size=20 %}{{ top_team }}</div>
+            </div>
+            <div class="scoreboard-cell">
+                <div class="scoreboard-label">Top Win %</div>
+                <div class="scoreboard-value teal">{{ top_win_pct }}%</div>
+            </div>
+        </div>
+    </section>
+
+    {% include "partials/table.html" %}
+
+    <div class="btn-grid grid-2" style="margin-top:24px;">
+        <a class="menu-btn c-gold" href="{% url 'predictions:elo_ratings' %}">{% icon "trending_up" size=18 %}Full ELO Ratings</a>
+        <a class="menu-btn c-teal" href="{% url 'predictions:qualifiers' %}">{% icon "trophy" size=18 %}2027 Predicted Qualifiers</a>
+    </div>
+    <div class="btn-grid grid-1" style="margin-top:14px;">
+        <a class="menu-btn c-violet" href="{% url 'predictions:bracket' %}">{% icon "swords" size=18 %}Full Bracket Predictor — Super Series, Group Stage, Super 7, Semis &amp; Final</a>
+    </div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{# Expects `prediction` in context = a dict returned by predict_matchup_ml #}
+<div class="ml-breakdown">
+    <div class="ml-breakdown-label">Model breakdown (win probability for {{ prediction.team1 }})</div>
+    <div class="ml-model-row">
+        {% for model_name, prob in prediction.model_breakdown.items %}
+        <div class="ml-model-chip">
+            <span class="ml-model-name">{{ model_name }}</span>
+            <span class="ml-model-prob">{{ prob }}%</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% if prediction.estimated_margin_linear %}
+    <div class="ml-margin-line">
+        Estimated winning margin (if by runs): {{ prediction.estimated_margin_linear }} runs (linear) / {{ prediction.estimated_margin_poly }} runs (polynomial)
+    </div>
+    {% endif %}
+</div>

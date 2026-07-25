@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}ICC World Cup {{ year }}{% endblock %}
+{% block content %}
+    <div class="section-head">{% icon "trophy" size=20 %}<h2>ICC World Cup {{ year }}</h2></div>
+
+    {% include "partials/table.html" %}
+
+    <a class="back-btn" href="{% url 'dataset:editions' %}">{% icon "arrow_left" size=14 %}Back to Editions</a>
+{% endblock %}

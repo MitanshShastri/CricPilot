@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load icons flags %}
+{% block title %}{{ champion }} — {{ year }} Champions{% endblock %}
+{% block content %}
+    <div class="section-head">{% flag champion size=24 %}<h2>{{ champion }}'s Road to the {{ year }} Title</h2></div>
+    <p class="hero-sub" style="margin-bottom:16px;">
+        {% icon "trophy" size=13 %} Beat {{ runner_up }} in the final {{ by }} at {{ venue }}
+    </p>
+
+    {% include "partials/table.html" %}
+
+    <a class="back-btn" href="{% url 'dataset:overview' %}">{% icon "arrow_left" size=14 %}Back to Archives</a>
+{% endblock %}

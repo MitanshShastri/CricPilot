@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}2027 Predicted Qualifiers{% endblock %}
+{% block content %}
+    <section class="hero hero-noimg">
+        <div class="hero-inner">
+            <div class="eyebrow">{% icon "trophy" size=13 %} 2027 ICC Cricket World Cup</div>
+            <h1 class="hero-title">Predicted Qualifiers</h1>
+            <p class="hero-sub">South Africa &amp; Zimbabwe auto-qualify as hosts. 8 spots go to the top-ranked teams on the current ICC Men's ODI Rankings (hosts excluded from that pool), and 4 spots go to the top finishers in the ICC Cricket World Cup League 2 standings.</p>
+        </div>
+        <div class="scoreboard">
+            <div class="scoreboard-cell">
+                <div class="scoreboard-label">Total Teams (2027)</div>
+                <div class="scoreboard-value">{{ total_teams }}</div>
+            </div>
+            <div class="scoreboard-cell">
+                <div class="scoreboard-label">Host Slots</div>
+                <div class="scoreboard-value gold">{{ host_count }}</div>
+            </div>
+            <div class="scoreboard-cell">
+                <div class="scoreboard-label">Via ICC Rankings</div>
+                <div class="scoreboard-value teal">{{ rankings_count }}</div>
+            </div>
+            <div class="scoreboard-cell">
+                <div class="scoreboard-label">Via League 2</div>
+                <div class="scoreboard-value ball">{{ league2_count }}</div>
+            </div>
+        </div>
+    </section>
+
+    {% include "partials/table.html" %}
+
+    <div class="callout">
+        {% icon "zap" size=18 %}
+        <span>The ICC Rankings source file updates whenever you replace <b>data/icc_rankings.csv</b> — no code changes or server restart needed, this page always reads whatever is currently on disk.</span>
+    </div>
+
+    <div style="margin-top:18px;">
+        <a class="back-btn" href="{% url 'predictions:index' %}">{% icon "arrow_left" size=14 %}Back</a>
+    </div>
+{% endblock %}

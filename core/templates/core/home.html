@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load static icons %}
+{% block title %}Home | ICC World Cup Analysis{% endblock %}
+{% block content %}
+    <section class="hero">
+        <div class="hero-banner" style="background-image:url('{% static 'images/image.jpeg' %}');">
+            <div class="hero-inner">
+                <div class="eyebrow">{% icon "circle_dot" size=13 %} 1975 &ndash; 2023 &middot; 13 EDITIONS</div>
+                <h1 class="hero-title">INSIDE<br>THE ICC ODI WORLD CUP</h1>
+                <p class="hero-sub">Every match, every edition, every record &mdash; broken down for the road to the 2027 World Cup.</p>
+            </div>
+        </div>
+        <div class="scoreboard">
+            <a class="scoreboard-cell" href="{% url 'dataset:editions' %}">
+                <div class="scoreboard-label">Editions</div>
+                <div class="scoreboard-value">{{ editions }}</div>
+            </a>
+            <a class="scoreboard-cell" href="{% url 'dataset:matches' %}">
+                <div class="scoreboard-label">Matches</div>
+                <div class="scoreboard-value gold">{{ matches }}</div>
+            </a>
+            <a class="scoreboard-cell" href="{% url 'dataset:teams' %}">
+                <div class="scoreboard-label">Teams</div>
+                <div class="scoreboard-value teal">{{ teams }}</div>
+            </a>
+            <a class="scoreboard-cell" href="{% url 'dataset:venues' %}">
+                <div class="scoreboard-label">Venues</div>
+                <div class="scoreboard-value ball">{{ venues }}</div>
+            </a>
+        </div>
+    </section>
+
+    <div class="btn-grid grid-4">
+        <a class="menu-btn" href="{% url 'dataset:overview' %}">{% icon "landmark" size=18 %}World Cup Archives</a>
+        <a class="menu-btn c-gold" href="{% url 'playerstats:index' %}">{% icon "users" size=18 %}Player Stats</a>
+        <a class="menu-btn c-teal" href="{% url 'graphs:index' %}">{% icon "line_chart" size=18 %}Visual Analytics</a>
+        <a class="menu-btn c-violet" href="{% url 'predictions:index' %}">{% icon "brain" size=18 %}2027 Prediction</a>
+    </div>
+{% endblock %}

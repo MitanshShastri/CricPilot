@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}Venues{% endblock %}
+{% block content %}
+    <div class="section-head">{% icon "map_pin" size=20 %}<h2>Venues</h2></div>
+
+    <form method="get" class="search-row">
+        {% icon "search" size=16 %}
+        <input type="text" name="q" placeholder="Search venue" value="{{ search }}">
+    </form>
+
+    <div class="btn-grid grid-3">
+        {% for venue in venues %}
+        <a class="menu-btn c-teal" href="{% url 'dataset:venue_detail' venue %}">{% icon "map_pin" size=16 %}{{ venue }}</a>
+        {% endfor %}
+    </div>
+
+    <a class="back-btn" href="{% url 'dataset:overview' %}">{% icon "arrow_left" size=14 %}Back to Archives</a>
+{% endblock %}

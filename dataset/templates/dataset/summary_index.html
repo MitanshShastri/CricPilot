@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}Data Center{% endblock %}
+{% block content %}
+    <section class="hero hero-noimg">
+        <div class="hero-inner">
+            <div class="eyebrow">{% icon "database" size=13 %} Data Center</div>
+            <h1 class="hero-title">Dataset Summary</h1>
+            <p class="hero-sub">Upload a cricket dataset CSV and get an instant EDA summary — column info, missing values, and stats.</p>
+        </div>
+    </section>
+
+    <div class="btn-grid grid-1">
+        <a class="menu-btn c-ball" href="{% url 'dataset:csv_upload' %}">{% icon "database" size=18 %}Analyze Your Own CSV File</a>
+    </div>
+{% endblock %}

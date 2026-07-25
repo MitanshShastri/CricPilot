@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+{% load icons flags %}
+{% block title %}2027 World Cup Bracket{% endblock %}
+{% block content %}
+    <section class="hero hero-noimg">
+        <div class="hero-inner">
+            <div class="eyebrow">{% icon "swords" size=13 %} 2027 ICC Cricket World Cup — Revised Format</div>
+            <h1 class="hero-title">Bracket Predictor</h1>
+            <p class="hero-sub">Super Series (bottom 3 teams) &rarr; Round 2 (two groups of 6) &rarr; Super 7 round robin &rarr; Semifinals &rarr; Final. Every stage is ranked by a combined strength score (60% current ICC ranking + 40% historical World Cup ELO), recomputed live from <b>data/icc_rankings.csv</b> and match history &mdash; no hardcoded results.</p>
+        </div>
+    </section>
+
+    <!-- ============ ROUND 1: SUPER SERIES ============ -->
+    <div class="section-head">{% icon "zap" size=20 %}<h2>Round 1 — Super Series</h2></div>
+    <p class="hero-sub" style="margin-bottom:16px;">The 3 lowest-ranked qualifiers play a series; only the winner advances to Round 2.</p>
+    {% with table=super_series_table %}{% include "partials/table.html" %}{% endwith %}
+
+    <div class="match-card">
+        <div class="winner-line">{% icon "trophy" size=14 %} Predicted Super Series Winner: {% flag super_series_winner size=16 %}{{ super_series_winner }}</div>
+    </div>
+
+    <h3 style="font-size:14px;">Predict a Super Series Matchup</h3>
+    <form method="get" class="predict-form">
+        <select name="ssteam1">
+            <option value="">Team 1</option>
+            {% for t in super_series_teams %}<option value="{{ t }}" {% if ssteam1 == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+        </select>
+        <select name="ssteam2">
+            <option value="">Team 2</option>
+            {% for t in super_series_teams %}<option value="{{ t }}" {% if ssteam2 == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+        </select>
+        <button type="submit">{% icon "zap" size=14 %} Predict</button>
+    </form>
+    {% if ss_prediction %}
+    <div class="match-card">
+        <div class="match-teams"><span>{% flag ss_prediction.team1 size=16 %}{{ ss_prediction.team1 }}</span><span class="vs">VS</span><span>{{ ss_prediction.team2 }}{% flag ss_prediction.team2 size=16 %}</span></div>
+        <div class="prob-labels"><span>{{ ss_prediction.team1_prob }}%</span><span>{{ ss_prediction.team2_prob }}%</span></div>
+        <div class="prob-bar-row">
+            <div class="prob-bar-team1" style="width:{{ ss_prediction.team1_prob }}%;"></div>
+            <div class="prob-bar-team2" style="width:{{ ss_prediction.team2_prob }}%;"></div>
+        </div>
+        <div class="winner-line">{% icon "trophy" size=14 %} Predicted Winner: {{ ss_prediction.winner }} ({{ ss_prediction.confidence }}% confidence)</div>
+        {% with prediction=ss_prediction %}{% include "predictions/_ml_breakdown.html" %}{% endwith %}
+    </div>
+    {% elif ssteam1 or ssteam2 %}
+    <p class="empty-note">Pick two <em>different</em> Super Series teams to see a prediction.</p>
+    {% endif %}
+
+    <!-- ============ ROUND 2: GROUPS ============ -->
+    <div class="section-head">{% icon "users" size=20 %}<h2>Round 2 — Groups of 6</h2></div>
+    <p class="hero-sub" style="margin-bottom:16px;">The top 11 direct qualifiers + the Super Series winner, split into two groups of 6.</p>
+    <div class="btn-grid grid-2">
+        <div>
+            <h3 style="font-size:15px; margin-bottom:10px;">Group A</h3>
+            {% with table=group_a_table %}{% include "partials/table.html" %}{% endwith %}
+        </div>
+        <div>
+            <h3 style="font-size:15px; margin-bottom:10px;">Group B</h3>
+            {% with table=group_b_table %}{% include "partials/table.html" %}{% endwith %}
+        </div>
+    </div>
+
+    <h3 style="font-size:14px;">Group A Matchup</h3>
+    <form method="get" class="predict-form">
+        <input type="hidden" name="gpool" value="A">
+        <select name="gteam1">
+            <option value="">Team 1</option>
+            {% for t in group_a %}<option value="{{ t }}" {% if gteam1 == t and gpool == "A" %}selected{% endif %}>{{ t }}</option>{% endfor %}
+        </select>
+        <select name="gteam2">
+            <option value="">Team 2</option>
+            {% for t in group_a %}<option value="{{ t }}" {% if gteam2 == t and gpool == "A" %}selected{% endif %}>{{ t }}</option>{% endfor %}
+        </select>
+        <button type="submit">{% icon "zap" size=14 %} Predict</button>
+    </form>
+
+    <h3 style="font-size:14px;">Group B Matchup</h3>
+    <form method="get" class="predict-form">
+        <input type="hidden" name="gpool" value="B">
+        <select name="gteam1">
+            <option value="">Team 1</option>
+            {% for t in group_b %}<option value="{{ t }}" {% if gteam1 == t and gpool == "B" %}selected{% endif %}>{{ t }}</option>{% endfor %}
+        </select>
+        <select name="gteam2">
+            <option value="">Team 2</option>
+            {% for t in group_b %}<option value="{{ t }}" {% if gteam2 == t and gpool == "B" %}selected{% endif %}>{{ t }}</option>{% endfor %}
+        </select>
+        <button type="submit">{% icon "zap" size=14 %} Predict</button>
+    </form>
+
+    {% if group_prediction %}
+    <div class="match-card">
+        <div class="match-teams"><span>{% flag group_prediction.team1 size=16 %}{{ group_prediction.team1 }}</span><span class="vs">VS</span><span>{{ group_prediction.team2 }}{% flag group_prediction.team2 size=16 %}</span></div>
+        <div class="prob-labels"><span>{{ group_prediction.team1_prob }}%</span><span>{{ group_prediction.team2_prob }}%</span></div>
+        <div class="prob-bar-row">
+            <div class="prob-bar-team1" style="width:{{ group_prediction.team1_prob }}%;"></div>
+            <div class="prob-bar-team2" style="width:{{ group_prediction.team2_prob }}%;"></div>
+        </div>
+        <div class="winner-line">{% icon "trophy" size=14 %} Predicted Winner: {{ group_prediction.winner }} ({{ group_prediction.confidence }}% confidence)</div>
+        {% with prediction=group_prediction %}{% include "predictions/_ml_breakdown.html" %}{% endwith %}
+    </div>
+    {% elif gteam1 or gteam2 %}
+    <p class="empty-note">Pick two <em>different</em> teams from the same group to see a prediction.</p>
+    {% endif %}
+
+    <!-- ============ SUPER 7 ============ -->
+    <div class="section-head">{% icon "activity" size=20 %}<h2>Round 3 — Super 7</h2></div>
+    <p class="hero-sub" style="margin-bottom:16px;">Top 3 from each group, plus the single best 4th-place finisher across both groups.</p>
+    {% with table=super7_table %}{% include "partials/table.html" %}{% endwith %}
+
+    <h3 style="font-size:14px;">Super 7 Matchup</h3>
+    <form method="get" class="predict-form">
+        <select name="steam1">
+            <option value="">Team 1</option>
+            {% for t in super7 %}<option value="{{ t }}" {% if steam1 == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+        </select>
+        <select name="steam2">
+            <option value="">Team 2</option>
+            {% for t in super7 %}<option value="{{ t }}" {% if steam2 == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+        </select>
+        <button type="submit">{% icon "zap" size=14 %} Predict</button>
+    </form>
+
+    {% if s7_prediction %}
+    <div class="match-card">
+        <div class="match-teams"><span>{% flag s7_prediction.team1 size=16 %}{{ s7_prediction.team1 }}</span><span class="vs">VS</span><span>{{ s7_prediction.team2 }}{% flag s7_prediction.team2 size=16 %}</span></div>
+        <div class="prob-labels"><span>{{ s7_prediction.team1_prob }}%</span><span>{{ s7_prediction.team2_prob }}%</span></div>
+        <div class="prob-bar-row">
+            <div class="prob-bar-team1" style="width:{{ s7_prediction.team1_prob }}%;"></div>
+            <div class="prob-bar-team2" style="width:{{ s7_prediction.team2_prob }}%;"></div>
+        </div>
+        <div class="winner-line">{% icon "trophy" size=14 %} Predicted Winner: {{ s7_prediction.winner }} ({{ s7_prediction.confidence }}% confidence)</div>
+        {% with prediction=s7_prediction %}{% include "predictions/_ml_breakdown.html" %}{% endwith %}
+    </div>
+    {% elif steam1 or steam2 %}
+    <p class="empty-note">Pick two <em>different</em> teams from the Super 7 to see a prediction.</p>
+    {% endif %}
+
+    <!-- ============ SEMIFINALS (auto-predicted) ============ -->
+    <div class="section-head">{% icon "flame" size=20 %}<h2>Predicted Semifinals</h2></div>
+    <p class="hero-sub" style="margin-bottom:16px;">Top 4 of the Super 7 by strength score, seeded 1st vs 4th and 2nd vs 3rd.</p>
+
+    <div class="btn-grid grid-2">
+        <div class="match-card">
+            <div class="match-teams"><span>{% flag sf1.team1 size=16 %}{{ sf1.team1 }}</span><span class="vs">SF1</span><span>{{ sf1.team2 }}{% flag sf1.team2 size=16 %}</span></div>
+            <div class="prob-labels"><span>{{ sf1.team1_prob }}%</span><span>{{ sf1.team2_prob }}%</span></div>
+            <div class="prob-bar-row">
+                <div class="prob-bar-team1" style="width:{{ sf1.team1_prob }}%;"></div>
+                <div class="prob-bar-team2" style="width:{{ sf1.team2_prob }}%;"></div>
+            </div>
+            <div class="winner-line">{% icon "trophy" size=14 %} {{ sf1.winner }} ({{ sf1.confidence }}%)</div>
+            {% with prediction=sf1 %}{% include "predictions/_ml_breakdown.html" %}{% endwith %}
+        </div>
+        <div class="match-card">
+            <div class="match-teams"><span>{% flag sf2.team1 size=16 %}{{ sf2.team1 }}</span><span class="vs">SF2</span><span>{{ sf2.team2 }}{% flag sf2.team2 size=16 %}</span></div>
+            <div class="prob-labels"><span>{{ sf2.team1_prob }}%</span><span>{{ sf2.team2_prob }}%</span></div>
+            <div class="prob-bar-row">
+                <div class="prob-bar-team1" style="width:{{ sf2.team1_prob }}%;"></div>
+                <div class="prob-bar-team2" style="width:{{ sf2.team2_prob }}%;"></div>
+            </div>
+            <div class="winner-line">{% icon "trophy" size=14 %} {{ sf2.winner }} ({{ sf2.confidence }}%)</div>
+            {% with prediction=sf2 %}{% include "predictions/_ml_breakdown.html" %}{% endwith %}
+        </div>
+    </div>
+
+    <!-- ============ FINAL (auto-predicted) ============ -->
+    <div class="section-head">{% icon "trophy" size=20 %}<h2>Predicted Final</h2></div>
+    <div class="champion-banner">
+        {% icon "trophy" size=40 %}
+        <div style="font-family:'Space Mono',monospace; color:var(--chalk-dim); margin-top:10px;">{{ final.team1 }} vs {{ final.team2 }}</div>
+        <div class="champion-name">{% flag final.winner size=32 %}{{ final.winner }}</div>
+        <div style="font-family:'Space Mono',monospace; color:var(--muted); font-size:13px;">Predicted 2027 Champion &middot; {{ final.confidence }}% confidence</div>
+    </div>
+    {% with prediction=final %}{% include "predictions/_ml_breakdown.html" %}{% endwith %}
+
+    <div class="callout">
+        {% icon "zap" size=18 %}
+        <span>This entire bracket recalculates from live data every time the page loads. Update <b>data/icc_rankings.csv</b> or <b>data/league2_points.csv</b> and every stage &mdash; Super Series, groups, Super 7, semis, and the final &mdash; updates automatically.</span>
+    </div>
+
+    <div style="margin-top:18px;">
+        <a class="back-btn" href="{% url 'predictions:index' %}">{% icon "arrow_left" size=14 %}Back</a>
+    </div>
+{% endblock %}

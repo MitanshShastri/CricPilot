@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}ICC ODI Rankings{% endblock %}
+{% block content %}
+    <section class="hero hero-noimg">
+        <div class="hero-inner">
+            <div class="eyebrow">{% icon "trending_up" size=13 %} Live from data/icc_rankings.csv</div>
+            <h1 class="hero-title">ICC Men's ODI Rankings</h1>
+            <p class="hero-sub">Read fresh on every page load — no caching, no restart needed. Replace the CSV and this table (plus every prediction that depends on it) updates immediately.</p>
+        </div>
+        <div class="scoreboard">
+            <div class="scoreboard-cell">
+                <div class="scoreboard-label">Teams Ranked</div>
+                <div class="scoreboard-value">{{ team_count }}</div>
+            </div>
+            <div class="scoreboard-cell">
+                <div class="scoreboard-label">#1 Ranked</div>
+                <div class="scoreboard-value gold">{{ top_team }}</div>
+            </div>
+            <div class="scoreboard-cell">
+                <div class="scoreboard-label">Top Rating</div>
+                <div class="scoreboard-value teal">{{ top_rating }}</div>
+            </div>
+        </div>
+    </section>
+
+    {% include "partials/table.html" %}
+{% endblock %}

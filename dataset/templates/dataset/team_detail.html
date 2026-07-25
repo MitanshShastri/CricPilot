@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load icons flags %}
+{% block title %}{{ team }} Matches{% endblock %}
+{% block content %}
+    <div class="section-head">{% flag team size=24 %}<h2>{{ team }} &mdash; Matches</h2></div>
+
+    {% include "partials/table.html" %}
+
+    <a class="back-btn" href="{% url 'dataset:teams' %}">{% icon "arrow_left" size=14 %}Back to Teams</a>
+{% endblock %}

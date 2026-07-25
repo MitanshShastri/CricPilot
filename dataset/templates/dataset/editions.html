@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}World Cup Editions{% endblock %}
+{% block content %}
+    <div class="section-head">{% icon "trophy" size=20 %}<h2>World Cup Editions</h2></div>
+
+    <div class="btn-grid grid-4">
+        {% for year in editions %}
+        <a class="menu-btn c-ball" href="{% url 'dataset:edition_detail' year %}">{% icon "trophy" size=16 %}{{ year }}</a>
+        {% endfor %}
+    </div>
+
+    <a class="back-btn" href="{% url 'dataset:overview' %}">{% icon "arrow_left" size=14 %}Back to Archives</a>
+{% endblock %}

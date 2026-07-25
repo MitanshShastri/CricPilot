@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}Visual Analytics{% endblock %}
+{% block content %}
+    <section class="hero hero-noimg">
+        <div class="hero-inner">
+            <div class="eyebrow">{% icon "line_chart" size=13 %} Visual Analytics</div>
+            <h1 class="hero-title">Graphs & Insights</h1>
+            <p class="hero-sub">{{ total_charts }} interactive charts across {{ total_categories }} categories of analysis.</p>
+        </div>
+    </section>
+
+    <div class="btn-grid grid-2">
+        {% for slug, title, ic, color_class, count in items %}
+        <a class="menu-btn {{ color_class }}" href="{% url 'graphs:category' slug %}">
+            {% icon ic size=18 %}<span>{{ title }}</span>&nbsp;<span style="color:var(--muted); font-weight:400;">&middot; {{ count }} charts</span>
+        </a>
+        {% endfor %}
+    </div>
+{% endblock %}

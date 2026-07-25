@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}{{ chart_title }}{% endblock %}
+{% block content %}
+    <div class="section-head">{% icon category_icon size=20 %}<h2>{{ chart_title }}</h2></div>
+
+    <div class="chart-frame">
+        {{ fig_html|safe }}
+    </div>
+
+    {% if callout %}
+    <div class="callout">
+        {% icon "award" size=18 %}
+        <span><b>{{ callout.value }}</b> &mdash; {{ callout.label }} ({{ callout.delta }})</span>
+    </div>
+    {% endif %}
+
+    <div style="margin-top:22px;">
+        <a class="back-btn" href="{% url 'graphs:category' category %}">{% icon "arrow_left" size=14 %}Back to {{ category_title }}</a>
+    </div>
+{% endblock %}

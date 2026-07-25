@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load icons static %}
+{% block title %}{{ moment.title }}{% endblock %}
+{% block content %}
+    <div class="moment-detail">
+        <a class="moment-back" href="{% url 'dataset:moments_index' %}" aria-label="Back to Moments">
+            {% icon "arrow_left" size=20 %}
+        </a>
+
+        <div class="moment-detail-image{% if not moment.has_photo %} no-photo{% endif %}">
+            {% if moment.has_photo %}
+            <img class="moment-detail-photo" src="{% static 'moments/' %}{{ moment.image }}" alt="{{ moment.title }}">
+            {% else %}
+            {% icon "flame" size=48 %}
+            {% endif %}
+            <div class="moment-detail-year">{{ moment.year }}</div>
+
+            {% if moment.prev_slug %}
+            <a class="moment-nav-arrow moment-nav-arrow--prev" href="{% url 'dataset:moment_detail' moment.prev_slug %}" aria-label="Previous moment">
+                {% icon "arrow_left" size=22 %}
+            </a>
+            {% endif %}
+            {% if moment.next_slug %}
+            <a class="moment-nav-arrow moment-nav-arrow--next" href="{% url 'dataset:moment_detail' moment.next_slug %}" aria-label="Next moment">
+                {% icon "arrow_right" size=22 %}
+            </a>
+            {% endif %}
+        </div>
+
+        <div class="moment-detail-body">
+            <div class="eyebrow">{% icon "swords" size=13 %} {{ moment.teams }}</div>
+            <h1 class="hero-title" style="font-size:clamp(24px,3.6vw,38px);">{{ moment.title }}</h1>
+            <p class="moment-summary">{{ moment.summary }}</p>
+            <p class="moment-caption">{{ moment.caption }}</p>
+
+            <div class="moment-nav-bar">
+                {% if moment.prev_slug %}
+                <a class="moment-nav-btn" href="{% url 'dataset:moment_detail' moment.prev_slug %}">{% icon "arrow_left" size=14 %} Previous</a>
+                {% else %}
+                <span></span>
+                {% endif %}
+                {% if moment.next_slug %}
+                <a class="moment-nav-btn" href="{% url 'dataset:moment_detail' moment.next_slug %}">Next {% icon "arrow_right" size=14 %}</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

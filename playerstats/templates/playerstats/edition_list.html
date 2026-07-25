@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}Edition Wise {{ kind_label }} Records{% endblock %}
+{% block content %}
+    <div class="section-head">{% icon "calendar" size=20 %}<h2>Edition Wise {{ kind_label }} Records</h2></div>
+
+    <div class="btn-grid grid-4">
+        {% for year in years %}
+        {% if kind == "batting" %}
+        <a class="menu-btn" href="{% url 'playerstats:edition_batting_detail' year %}">{% icon "calendar" size=16 %}{{ year }}</a>
+        {% else %}
+        <a class="menu-btn c-gold" href="{% url 'playerstats:edition_bowling_detail' year %}">{% icon "calendar" size=16 %}{{ year }}</a>
+        {% endif %}
+        {% endfor %}
+    </div>
+
+    <a class="back-btn" href="{% url 'playerstats:index' %}">{% icon "arrow_left" size=14 %}Back</a>
+{% endblock %}

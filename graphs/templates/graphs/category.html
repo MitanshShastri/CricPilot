@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}{{ category_title }}{% endblock %}
+{% block content %}
+    <div class="section-head">{% icon category_icon size=20 %}<h2>{{ category_title }}</h2></div>
+
+    <div class="btn-grid grid-2">
+        {% for slug, title in charts %}
+        <a class="menu-btn {{ color_class }}" href="{% url 'graphs:chart_detail' category slug %}">
+            {% icon "line_chart" size=16 %}{{ title }}
+        </a>
+        {% endfor %}
+    </div>
+
+    <a class="back-btn" href="{% url 'graphs:index' %}">{% icon "arrow_left" size=14 %}Back to Graph Menu</a>
+{% endblock %}

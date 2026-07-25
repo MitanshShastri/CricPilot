@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}Player Stats{% endblock %}
+{% block content %}
+    <section class="hero hero-noimg">
+        <div class="hero-inner">
+            <div class="eyebrow">{% icon "users" size=13 %} Players Analytics</div>
+            <h1 class="hero-title">Player Stats</h1>
+            <p class="hero-sub">Edition-by-edition leaderboards plus all-time World Cup records.</p>
+        </div>
+        <div class="scoreboard">
+            <div class="scoreboard-cell">
+                <div class="scoreboard-label">Editions</div>
+                <div class="scoreboard-value">{{ editions }}</div>
+            </div>
+            <div class="scoreboard-cell">
+                <div class="scoreboard-label">Batting Rows</div>
+                <div class="scoreboard-value gold">{{ batters_tracked }}</div>
+            </div>
+            <div class="scoreboard-cell">
+                <div class="scoreboard-label">Bowling Rows</div>
+                <div class="scoreboard-value teal">{{ bowlers_tracked }}</div>
+            </div>
+            <div class="scoreboard-cell">
+                <div class="scoreboard-label">Record Boards</div>
+                <div class="scoreboard-value ball">{{ records }}</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="btn-grid grid-3">
+        <a class="menu-btn" href="{% url 'playerstats:edition_batting' %}">{% icon "target" size=18 %}Edition Wise Batting</a>
+        <a class="menu-btn c-gold" href="{% url 'playerstats:edition_bowling' %}">{% icon "zap" size=18 %}Edition Wise Bowling</a>
+        <a class="menu-btn c-teal" href="{% url 'playerstats:alltime_index' %}">{% icon "trophy" size=18 %}All Time Records</a>
+    </div>
+{% endblock %}

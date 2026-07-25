@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}ICC World Cup {{ year }} {{ kind_label }}{% endblock %}
+{% block content %}
+    <div class="section-head">{% icon "trophy" size=20 %}<h2>ICC World Cup {{ year }} &mdash; {{ kind_label }}</h2></div>
+
+    {% include "partials/table.html" %}
+
+    {% if kind == "batting" %}
+    <a class="back-btn" href="{% url 'playerstats:edition_batting' %}">{% icon "arrow_left" size=14 %}Back to Editions</a>
+    {% else %}
+    <a class="back-btn" href="{% url 'playerstats:edition_bowling' %}">{% icon "arrow_left" size=14 %}Back to Editions</a>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}{{ venue }}{% endblock %}
+{% block content %}
+    <div class="section-head">{% icon "map_pin" size=20 %}<h2>{{ venue }}</h2></div>
+
+    {% include "partials/table.html" %}
+
+    <a class="back-btn" href="{% url 'dataset:venues' %}">{% icon "arrow_left" size=14 %}Back to Venues</a>
+{% endblock %}

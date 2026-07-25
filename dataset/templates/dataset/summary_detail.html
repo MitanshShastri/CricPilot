@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}{{ name }}{% endblock %}
+{% block content %}
+    <div class="section-head">{% icon "database" size=20 %}<h2>{{ name }}</h2></div>
+
+    <div class="kpi-row">
+        <div class="card"><div class="card-title">Rows</div><div class="card-value">{{ rows }}</div></div>
+        <div class="card"><div class="card-title">Columns</div><div class="card-value">{{ cols }}</div></div>
+        <div class="card"><div class="card-title">Missing Values</div><div class="card-value">{{ missing_total }}</div></div>
+        <div class="card"><div class="card-title">Memory</div><div class="card-value">{{ memory_kb }} KB</div></div>
+    </div>
+
+    <h3>Dataset Preview <span style="font-size:12px; color:var(--muted); text-transform:none;">(first 15 rows of {{ rows }})</span></h3>
+    {% with table=preview %}{% include "partials/table.html" %}{% endwith %}
+
+    <h3>Column Information</h3>
+    {% with table=dtypes %}{% include "partials/table.html" %}{% endwith %}
+
+    <h3>Summary Statistics</h3>
+    {% with table=describe %}{% include "partials/table.html" %}{% endwith %}
+
+    <h3>Missing Values</h3>
+    {% with table=missing %}{% include "partials/table.html" %}{% endwith %}
+
+    <h3>Unique Values</h3>
+    {% with table=unique %}{% include "partials/table.html" %}{% endwith %}
+
+    <a class="back-btn" href="{% url 'dataset:summary' %}">{% icon "arrow_left" size=14 %}Back</a>
+{% endblock %}

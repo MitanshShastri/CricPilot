@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load icons flags %}
+{% block title %}ELO Ratings{% endblock %}
+{% block content %}
+    <section class="hero hero-noimg">
+        <div class="hero-inner">
+            <div class="eyebrow">{% icon "trending_up" size=13 %} Team Strength Model</div>
+            <h1 class="hero-title">ELO Ratings</h1>
+            <p class="hero-sub">Computed from all 502 World Cup matches (1975&ndash;2023), processed chronologically. Every team starts at 1500 and gains or loses rating based on results &mdash; upsets move the needle harder than expected wins.</p>
+        </div>
+        <div class="scoreboard">
+            <div class="scoreboard-cell">
+                <div class="scoreboard-label">Teams Rated</div>
+                <div class="scoreboard-value">{{ team_count }}</div>
+            </div>
+            <div class="scoreboard-cell">
+                <div class="scoreboard-label">Top Rated</div>
+                <div class="scoreboard-value gold" style="font-size:20px;">{% flag top_team size=20 %}{{ top_team }}</div>
+            </div>
+            <div class="scoreboard-cell">
+                <div class="scoreboard-label">Top Rating</div>
+                <div class="scoreboard-value teal">{{ top_rating }}</div>
+            </div>
+        </div>
+    </section>
+
+    {% include "partials/table.html" %}
+
+    <a class="back-btn" href="{% url 'predictions:index' %}">{% icon "arrow_left" size=14 %}Back</a>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}ML Model Comparison{% endblock %}
+{% block content %}
+    <section class="hero hero-noimg">
+        <div class="hero-inner">
+            <div class="eyebrow">{% icon "brain" size=13 %} Trained Machine Learning Models</div>
+            <h1 class="hero-title">ML Model Comparison</h1>
+            <p class="hero-sub">Real, trained models — not heuristics. Features come from each team's ELO rating <em>before</em> the match (no future information leaks in), and every model is trained on older editions and tested on unseen recent ones (WC 2019 &amp; 2023), never on data it's already seen.</p>
+        </div>
+    </section>
+
+    <!-- ============ CLASSIFICATION ============ -->
+    <div class="section-head">{% icon "swords" size=20 %}<h2>Classification — Predicting the Winner</h2></div>
+    <p class="hero-sub" style="margin-bottom:16px;">
+        Trained on {{ n_train_clf }} matches (WC 1975&ndash;2015), tested on {{ n_test_clf }} unseen matches (WC 2019 &amp; 2023).
+        Features: each team's ELO rating before the match, and the rating gap between them.
+    </p>
+
+    <div class="kpi-row">
+        {% for name, r in clf_results.items %}
+        <div class="card">
+            <div class="card-title">{{ name }}</div>
+            <div class="card-value">{{ r.accuracy }}%</div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="btn-grid grid-3">
+        {% for name, chart in cm_charts.items %}
+        <div class="chart-frame">{{ chart|safe }}</div>
+        {% endfor %}
+    </div>
+
+    <div class="callout">
+        {% icon "zap" size=18 %}
+        <span>Reading a confusion matrix: the top-left and bottom-right cells are <b>correct</b> predictions (predicted Team1 win when Team1 actually won, and predicted Team2 win when Team2 actually won). The other two cells are the model's mistakes in each direction.</span>
+    </div>
+
+    <!-- ============ REGRESSION ============ -->
+    <div class="section-head" style="margin-top:36px;">{% icon "trending_up" size=20 %}<h2>Regression — Predicting the Winning Margin</h2></div>
+    <p class="hero-sub" style="margin-bottom:16px;">
+        Trained on {{ n_train_reg }} run-margin matches, tested on {{ n_test_reg }} unseen ones. Feature: the ELO rating gap between the two teams. Target: the actual winning margin in runs.
+    </p>
+
+    <div class="kpi-row">
+        {% for name, r in reg_results.items %}
+        <div class="card">
+            <div class="card-title">{{ name }}</div>
+            <div class="card-value">R&sup2; {{ r.r2 }}</div>
+            <div class="card-delta" style="color:var(--muted);">MAE: {{ r.mae }} runs</div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="chart-frame">{{ regression_chart|safe }}</div>
+
+    <div class="callout">
+        {% icon "zap" size=18 %}
+        <span>Honest finding, not a bug: R&sup2; here is low ({{ reg_results|length }} models compared, both under 0.1). That means ELO rating gap alone barely explains winning margin — a huge underdog can still lose by very little, or a strong team can win by a landslide on a good day. Margin depends on things ELO doesn't capture (conditions, toss, individual brilliance), which is exactly why the classification task above (just predicting <em>who</em> wins) works much better than trying to predict <em>by how much</em>.</span>
+    </div>
+
+    <div style="margin-top:18px;">
+        <a class="back-btn" href="{% url 'predictions:index' %}">{% icon "arrow_left" size=14 %}Back</a>
+    </div>
+{% endblock %}

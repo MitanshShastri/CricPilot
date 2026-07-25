@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}Upload Your Own CSV{% endblock %}
+{% block content %}
+    <section class="hero hero-noimg">
+        <div class="hero-inner">
+            <div class="eyebrow">{% icon "database" size=13 %} Data Center</div>
+            <h1 class="hero-title">CSV Analyzer</h1>
+            <p class="hero-sub">Upload your own cricket dataset and get an instant EDA summary — column info, missing values, and stats. No row-by-row dump, just the summary.</p>
+        </div>
+    </section>
+
+    {% if error %}
+    <div class="callout" style="border-left-color:var(--ball);">
+        {% icon "flame" size=18 %}
+        <span><b>{{ error }}</b></span>
+    </div>
+    {% endif %}
+
+    {% if has_file %}
+    <div class="success-banner">
+        <div class="success-banner-icon">{% icon "check" size=22 %}</div>
+        <div class="success-banner-text"><b>{{ filename }}</b> uploaded successfully. Click below to generate its summary.</div>
+    </div>
+    <a class="btn-cta btn-cta-gold" href="{% url 'dataset:csv_summary' %}" style="margin-bottom:24px;">
+        {% icon "zap" size=18 %}Generate Data Summary
+    </a>
+    {% endif %}
+
+    <div class="match-card" style="max-width:520px;">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div style="margin-bottom:16px;">
+                <input type="file" name="csv_file" accept=".csv" required
+                       style="width:100%; padding:10px; background:var(--pitch-700); border:1px solid var(--pitch-600); border-radius:8px; color:var(--chalk);">
+            </div>
+            <button type="submit" class="btn-cta" style="width:100%;">
+                {% icon "database" size=16 %} Upload CSV
+            </button>
+        </form>
+    </div>
+
+    <a class="back-btn" href="{% url 'dataset:summary' %}" style="margin-top:20px; display:inline-flex;">{% icon "arrow_left" size=14 %}Back to Data Center</a>
+{% endblock %}
